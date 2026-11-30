@@ -1,35 +1,36 @@
 {
-  "name": "@sonicgarden/webauthn-elements",
-  "version": "0.3.0",
-  "description": "Webauthn custom element.",
-  "main": "dist/webauthn-elements.js",
-  "module": "dist/webauthn-elements.js",
-  "type": "module",
-  "types": "types/index.d.ts",
-  "license": "MIT",
-  "repository": "sonicgarden/webauthn-elements",
-  "files": [
-    "dist",
-    "types"
-  ],
-  "scripts": {
-    "clean": "rm -rf dist types",
-    "lint": "eslint . --ext .ts,.js",
-    "prebuild": "pnpm run clean && pnpm run lint && mkdir dist",
-    "build": "tsc && vite build",
-    "dev": "vite --open",
-    "prepublishOnly": "pnpm run build"
-  },
-  "prettier": "@github/prettier-config",
-  "devDependencies": {
-    "@github/browserslist-config": "^1.0.0",
-    "@github/prettier-config": "^0.0.6",
-    "@types/node": "^20.17.19",
-    "eslint": "^8.57.1",
-    "eslint-plugin-custom-elements": "^0.0.8",
-    "eslint-plugin-github": "5.0.0-2",
-    "typescript": "^5.7.3",
-    "vite": "^5.4.14"
-  },
-  "packageManager": "pnpm@9.1.0"
+	"name": "@sonicgarden/webauthn-elements",
+	"version": "0.3.0",
+	"description": "Webauthn custom element.",
+	"main": "dist/webauthn-elements.js",
+	"module": "dist/webauthn-elements.js",
+	"type": "module",
+	"types": "types/index.d.ts",
+	"license": "MIT",
+	"repository": "sonicgarden/webauthn-elements",
+	"files": [
+		"dist",
+		"types"
+	],
+	"scripts": {
+		"clean": "rm -rf dist types",
+		"lint": "biome check .",
+		"format": "biome check --write .",
+		"prebuild": "pnpm run clean && pnpm run lint && mkdir dist",
+		"build": "tsc && vite build",
+		"dev": "vite --open",
+		"prepublishOnly": "pnpm run build"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.9",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.0"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12",
+			"onFail": "download"
+		}
+	}
 }
