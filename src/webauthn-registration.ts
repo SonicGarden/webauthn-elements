@@ -1,11 +1,4 @@
-import {
-  create,
-  parseCreationOptionsFromJSON,
-  supported,
-  type CredentialCreationOptionsJSON,
-} from '@github/webauthn-json/browser-ponyfill'
-
-type PublicKeyCredentialCreationOptionsJSON = CredentialCreationOptionsJSON['publicKey']
+import {credentialToJSON, supported} from './webauthn-json'
 
 export class WebauthnRegistration extends HTMLElement {
   static formAssociated = true
@@ -55,11 +48,12 @@ export class WebauthnRegistration extends HTMLElement {
 
     this._submitting = true
     try {
-      const creationOptions = parseCreationOptionsFromJSON({publicKey: this.options})
-      const credential = await create(creationOptions)
+      const publicKey = PublicKeyCredential.parseCreationOptionsFromJSON(this.options)
+      const credential = await navigator.credentials.create({publicKey})
+      if (!(credential instanceof PublicKeyCredential)) throw new Error('No credential was returned')
       if (this._internals.form !== form) return
 
-      this._internals.setFormValue(JSON.stringify(credential))
+      this._internals.setFormValue(credentialToJSON(credential))
       form.submit()
     } catch (error) {
       this.dispatchEvent(new CustomEvent('error', {detail: error}))

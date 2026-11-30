@@ -1,6 +1,6 @@
 {
   "name": "@sonicgarden/webauthn-elements",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "description": "Webauthn custom element.",
   "main": "dist/webauthn-elements.js",
   "module": "dist/webauthn-elements.js",
@@ -21,9 +21,6 @@
     "prepublishOnly": "pnpm run build"
   },
   "prettier": "@github/prettier-config",
-  "dependencies": {
-    "@github/webauthn-json": "^2.1.1"
-  },
   "devDependencies": {
     "@github/browserslist-config": "^1.0.0",
     "@github/prettier-config": "^0.0.6",
