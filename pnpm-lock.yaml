@@ -7,10 +7,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@github/webauthn-json':
-        specifier: ^2.1.1
-        version: 2.1.1
     devDependencies:
       '@github/browserslist-config':
         specifier: ^1.0.0
@@ -200,10 +196,6 @@ packages:
 
   '@github/prettier-config@0.0.6':
     resolution: {integrity: sha512-Sdb089z+QbGnFF2NivbDeaJ62ooPlD31wE6Fkb/ESjAOXSjNJo+gjqzYYhlM7G3ERJmKFZRUJYMlsqB7Tym8lQ==}
-
-  '@github/webauthn-json@2.1.1':
-    resolution: {integrity: sha512-XrftRn4z75SnaJOmZQbt7Mk+IIjqVHw+glDGOxuHwXkZBZh/MBoRS7MHjSZMDaLhT4RjN2VqiEU7EOYleuJWSQ==}
-    hasBin: true
 
   '@humanwhocodes/config-array@0.13.0':
     resolution: {integrity: sha512-DZLEEqFWQFiyK6h5YIeynKx7JlvCYWL0cImfSRXZ9l4Sg2efkFGTuFf6vzXjK1cq6IYkU+Eg/JizXw+TD2vRNw==}
@@ -1592,8 +1584,6 @@ snapshots:
   '@github/browserslist-config@1.0.0': {}
 
   '@github/prettier-config@0.0.6': {}
-
-  '@github/webauthn-json@2.1.1': {}
 
   '@humanwhocodes/config-array@0.13.0':
     dependencies:
