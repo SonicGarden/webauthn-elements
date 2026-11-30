@@ -54,9 +54,8 @@ export class WebauthnLogin extends HTMLElement {
     if (this._submitting) return
 
     this._submitting = true
-    const credentialOptions = parseRequestOptionsFromJSON({publicKey: this.options})
-
     try {
+      const credentialOptions = parseRequestOptionsFromJSON({publicKey: this.options})
       const credential = await get(credentialOptions)
       if (this._internals.form !== form) return
 

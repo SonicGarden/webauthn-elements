@@ -38,7 +38,7 @@ These custom elements can be used within HTML forms. The registration and login 
 
 ### Events
 - `unsupported`: Triggered during the form submit timing if the browser does not support WebAuthn.
-- `error`: Triggered when the authentication dialog is cancelled, etc.
+- `error`: Triggered when the authentication dialog is cancelled, or when the `options` attribute is missing or invalid (e.g. malformed JSON or missing required fields), etc.
 
 ## Browser support
 

@@ -54,9 +54,8 @@ export class WebauthnRegistration extends HTMLElement {
     if (this._submitting) return
 
     this._submitting = true
-    const creationOptions = parseCreationOptionsFromJSON({publicKey: this.options})
-
     try {
+      const creationOptions = parseCreationOptionsFromJSON({publicKey: this.options})
       const credential = await create(creationOptions)
       if (this._internals.form !== form) return
 
