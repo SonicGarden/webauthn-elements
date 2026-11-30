@@ -12,6 +12,7 @@ export class WebauthnLogin extends HTMLElement {
 
   private _internals: ElementInternals
   private _submitting = false
+  private _form?: HTMLFormElement
 
   // eslint-disable-next-line custom-elements/no-constructor
   constructor() {
@@ -21,14 +22,30 @@ export class WebauthnLogin extends HTMLElement {
 
   connectedCallback(): void {
     this.hidden = true
-    this._internals.form?.addEventListener('submit', this.handleSubmit)
+    this.syncForm()
   }
 
   disconnectedCallback(): void {
-    this._internals.form?.removeEventListener('submit', this.handleSubmit)
+    this.syncForm()
+  }
+
+  formAssociatedCallback(): void {
+    this.syncForm()
+  }
+
+  private syncForm() {
+    const next = this.isConnected ? (this._internals.form ?? undefined) : undefined
+    if (next === this._form) return
+
+    this._form?.removeEventListener('submit', this.handleSubmit)
+    this._form = next
+    next?.addEventListener('submit', this.handleSubmit)
   }
 
   private handleSubmit = async (event: SubmitEvent) => {
+    const form = event.currentTarget
+    if (!(form instanceof HTMLFormElement) || form !== this._internals.form) return
+
     event.preventDefault()
     if (!supported()) {
       this.dispatchEvent(new CustomEvent('unsupported'))
@@ -41,13 +58,16 @@ export class WebauthnLogin extends HTMLElement {
 
     try {
       const credential = await get(credentialOptions)
+      if (this._internals.form !== form) return
+
       this._internals.setFormValue(JSON.stringify(credential))
-      this._internals.form?.submit()
+      form.submit()
     } catch (error) {
       this.dispatchEvent(new CustomEvent('error', {detail: error}))
+    } finally {
+      this._internals.setFormValue(null)
+      this._submitting = false
     }
-
-    this._submitting = false
   }
 
   set options(value: PublicKeyCredentialRequestOptionsJSON) {
