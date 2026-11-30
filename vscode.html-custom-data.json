@@ -1,16 +1,28 @@
 {
-  "$schema": "https://raw.githubusercontent.com/microsoft/vscode-html-languageservice/main/docs/customData.schema.json",
-  "version": 1.1,
-  "tags": [
-    {
-      "name": "webauthn-login",
-      "description": "WebAuthn login element.",
-      "attributes": [{ "name": "name" }, { "name": "options", "description": "PublicKeyCredentialRequestOptionsJSON" }]
-    },
-    {
-      "name": "webauthn-registration",
-      "description": "WebAuthn registration element.",
-      "attributes": [{ "name": "name" }, { "name": "options", "description": "PublicKeyCredentialCreationOptionsJSON" }]
-    }
-  ]
+	"$schema": "https://raw.githubusercontent.com/microsoft/vscode-html-languageservice/main/docs/customData.schema.json",
+	"version": 1.1,
+	"tags": [
+		{
+			"name": "webauthn-login",
+			"description": "WebAuthn login element.",
+			"attributes": [
+				{ "name": "name" },
+				{
+					"name": "options",
+					"description": "PublicKeyCredentialRequestOptionsJSON"
+				}
+			]
+		},
+		{
+			"name": "webauthn-registration",
+			"description": "WebAuthn registration element.",
+			"attributes": [
+				{ "name": "name" },
+				{
+					"name": "options",
+					"description": "PublicKeyCredentialCreationOptionsJSON"
+				}
+			]
+		}
+	]
 }
